@@ -1,0 +1,60 @@
+<div class="operator-select-wrapper" #wrapper>
+  <!-- Button to show current value and toggle dropdown -->
+  <button
+    type="button"
+    class="form-select dropdown-button"
+    (click)="toggleDropdown()"
+    [class.placeholder]="!value()"
+    aria-haspopup="true"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-controls]="isOpen() ? 'operator-listbox' : null"
+  >
+    {{ selectedLabel() }}
+  </button>
+
+  <!-- The dropdown panel -->
+  @if (isOpen()) {
+    <div class="dropdown-panel">
+      <!-- Tabs -->
+      <div class="tabs">
+        <button
+          type="button"
+          class="tab"
+          [class.active]="activeTab() === 'string'"
+          (click)="switchTab('string', $event)"
+          role="tab"
+          [attr.aria-selected]="activeTab() === 'string'"
+          aria-controls="operator-listbox"
+        >
+          T String
+        </button>
+        <button
+          type="button"
+          class="tab"
+          [class.active]="activeTab() === 'number'"
+          (click)="switchTab('number', $event)"
+          role="tab"
+          [attr.aria-selected]="activeTab() === 'number'"
+          aria-controls="operator-listbox"
+        >
+          # Number
+        </button>
+      </div>
+
+      <!-- Operator List -->
+      <ul class="operator-list" id="operator-listbox" role="listbox">
+        @for (operator of currentOperators(); track operator.value) {
+          <li
+            role="option"
+            [attr.aria-selected]="false"
+            (click)="selectOperator(operator, activeTab())"
+            tabindex="0"
+            (keydown.enter)="selectOperator(operator, activeTab())"
+          >
+            {{ operator.label }}
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</div>

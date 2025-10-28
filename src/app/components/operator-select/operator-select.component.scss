@@ -1,0 +1,91 @@
+// Import global variables if available
+$gray-border: #d1d5db;
+$text-gray-500: #6b7280;
+$blue-600: #2563eb;
+$blue-50: #eff6ff;
+$blue-800: #1d4ed8;
+
+:host {
+  display: block;
+  position: relative; // Needed for absolute positioning of dropdown
+}
+
+.operator-select-wrapper {
+  width: 100%;
+}
+
+// Style the button like a form select
+.dropdown-button {
+  // Inherit global .form-select styles for appearance (border, bg, arrow)
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  position: relative; // Keep arrow background relative to button
+  min-width: 175px; // Set a minimum width
+
+  // Style placeholder text
+  &.placeholder {
+    color: $text-gray-500;
+  }
+}
+
+.dropdown-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  background-color: #ffffff;
+  border: 1px solid $gray-border;
+  border-radius: 0.375rem;
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.1),
+    0 2px 4px -2px rgb(0 0 0 / 0.1);
+  z-index: 20; // Ensure it's above other elements
+  overflow: hidden; // Keep content within rounded corners
+}
+
+.tabs {
+  display: flex;
+  background-color: #f9fafb; // bg-gray-50
+}
+
+.tab {
+  flex: 1 1 0%; // Each tab takes equal width
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $text-gray-500;
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid transparent; // Inactive state
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+
+  &:hover {
+    color: #374151; // text-gray-700
+  }
+
+  &.active {
+    color: $blue-600;
+    border-bottom-color: $blue-600;
+  }
+}
+
+.operator-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem; // p-1
+  max-height: 200px;
+  overflow-y: auto;
+
+  li {
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    border-radius: 0.25rem;
+
+    &:hover {
+      background-color: $blue-50;
+      color: $blue-800;
+    }
+  }
+}

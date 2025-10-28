@@ -1,0 +1,56 @@
+<div class="autocomplete-wrapper" #wrapper>
+  <div
+    class="form-select autocomplete-input-wrapper"
+    (click)="onWrapperClick()"
+    tabindex="0"
+    (keydown.enter)="onWrapperClick()"
+    (keydown.space)="$event.preventDefault(); onWrapperClick()"
+    role="combobox"
+    aria-haspopup="listbox"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-controls]="isOpen() ? 'autocomplete-listbox' : null"
+  >
+    <!-- The prefix text -->
+    @if (prefix()) {
+      <span class="autocomplete-prefix">{{ prefix() }}</span>
+    }
+    <input
+      #inputEl
+      class="autocomplete-input"
+      type="text"
+      [ngModel]="filterTerm()"
+      (ngModelChange)="onFilterTermChange($event)"
+      (focus)="openDropdown()"
+      (keydown)="onKeydown($event)"
+      [placeholder]="placeholder()"
+      aria-autocomplete="list"
+      [attr.aria-controls]="isOpen() ? 'autocomplete-listbox' : null"
+      [attr.aria-activedescendant]="
+        isOpen() && activeIndex() >= 0 ? 'option-' + activeIndex() : null
+      "
+    />
+  </div>
+  <!-- The dropdown list -->
+  @if (isOpen()) {
+    <ul class="autocomplete-list" #list id="autocomplete-listbox" role="listbox">
+      @for (option of filteredOptions(); track option.value; let i = $index) {
+        <li
+          [id]="'option-' + i"
+          role="option"
+          [attr.aria-selected]="i === activeIndex()"
+          [class.active]="i === activeIndex()"
+          (click)="selectOption(option.value)"
+          (mouseenter)="onMouseenter(i)"
+          tabindex="-1"
+          (keydown.enter)="selectOption(option.value)"
+        >
+          {{ option.label }}
+        </li>
+      } @empty {
+        <li class="empty" role="option" aria-disabled="true" [attr.aria-selected]="false">
+          No results found
+        </li>
+      }
+    </ul>
+  }
+</div>

@@ -1,0 +1,88 @@
+// Import global variables if needed, or redefine local ones
+$bg-gray-50: #f9fafb;
+$text-gray-900: #111827;
+$text-gray-500: #6b7280;
+$red-600: #dc2626;
+$blue-600: #2563eb;
+$blue-800: #1d4ed8;
+$blue-50: #eff6ff;
+
+:host {
+  display: block;
+}
+
+.page-wrapper {
+  min-height: 100vh;
+  background-color: $bg-gray-50;
+  padding: 2rem;
+}
+
+.container {
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $text-gray-900;
+}
+
+.main-content {
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(209, 213, 219, 0.5);
+  border-radius: 0.75rem;
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+  padding: 1.5rem;
+}
+
+.loading-indicator,
+.error-message {
+  text-align: center;
+  padding: 2rem;
+  color: $text-gray-500;
+}
+
+.error-message {
+  color: $red-600;
+}
+
+.steps-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.button-add-step {
+  display: flex; // Keeps icon centered if added later
+  margin-top: 1.5rem;
+  color: $blue-600;
+  font-weight: 600;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  transition: background-color 150ms ease-in-out;
+  margin-inline: auto; // Center the button
+
+  &:hover {
+    background-color: $blue-50;
+  }
+}
+
+.page-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-start;
+}
